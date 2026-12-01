@@ -8,7 +8,7 @@ services:
     container_name: xj_new
 
     # job.py 当前执行一次即退出；若后续启用 APScheduler 常驻任务，可改为 unless-stopped
-    restart: "no"
+    restart: "unless-stopped"
 
     volumes:
       # 挂载项目里真实的配置文件，改配置无需重新构建镜像
