@@ -130,12 +130,13 @@ if __name__ == "__main__":
 
 
     # 立即执行一次
-    xj_sign()
+    # xj_sign()
     # vip_sign()
 
 # 每天 10:01 执行
    # scheduler = BlockingScheduler()
-   # scheduler.add_job(xj_sign, 'cron', hour=22, minute=1)
+    log_info('启动定时')
+   scheduler.add_job(xj_sign, 'cron', hour=22, minute=1)
    # scheduler.add_job(vip_sign, 'cron', hour=7, minute=2)
-    log_info('ddddddd')
+     log_info('启动完成')
    # scheduler.start()
