@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # 服务器一键部署：从 GitHub 拉取代码 -> 自动构建镜像 -> 启动容器
-# 用法：bash deploy.sh
+# 用法：bash deploy.sh（默认部署到 ~/xj，可用 APP_DIR=/other/path 覆盖）
 # 无 SSH Key 的服务器可用 HTTPS：REPO_URL=https://github.com/cxzhouyq/xj.git bash deploy.sh
 set -euo pipefail
 
 REPO_URL="${REPO_URL:-git@github.com:cxzhouyq/xj.git}"
 BRANCH="${BRANCH:-main}"
-APP_DIR="${APP_DIR:-/opt/xj_new}"
+APP_DIR="${APP_DIR:-$HOME/xj}"
 
 if [ ! -d "$APP_DIR/.git" ]; then
   mkdir -p "$(dirname "$APP_DIR")"
