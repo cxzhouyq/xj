@@ -1,11 +1,18 @@
-name: xj_new
 services:
   xj_new:
+    # 关键：有 build 配置后，docker compose up 会自动构建镜像
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: xj_new:latest
     container_name: xj_new
-    network_mode: bridge
-    ports:
-      - 8000:8080
-    restart: unless-stopped
+
+    # job.py 当前执行一次即退出；若后续启用 APScheduler 常驻任务，可改为 unless-stopped
+    restart: "no"
+
     volumes:
-      - ./config:/app/resources
+      # 挂载项目里真实的配置文件，改配置无需重新构建镜像
+      - ./src/main/python/resources/config.ini:/app/resources/config.ini:ro
+
+    environment:
+      - TZ=Asia/Shanghai

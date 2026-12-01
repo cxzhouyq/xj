@@ -1,22 +1,21 @@
-# 使用官方Python 3.9镜像作为基础镜像
+# 用法：docker compose up -d --build（首次执行 up 时也会自动构建）
 FROM python:3.9-slim
 
-# 设置工作目录
+ENV TZ=Asia/Shanghai \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
+    && echo "$TZ" > /etc/timezone
+
 WORKDIR /app
 
-# 设置时区为北京时间
-ENV TZ=Asia/Shanghai
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-
-# 复制项目文件到工作目录
-COPY src/main/python /app
-COPY requirements.txt /app
-
-# 安装依赖
+# 先复制依赖清单安装，充分利用镜像层缓存
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 暴露端口
-EXPOSE 8080
+# 复制 job.py、依赖模块以及 resources/config.ini 到工作目录
+COPY src/main/python/ /app/
 
-# 启动应用
+# 容器启动即运行 job.py
 CMD ["python", "job.py"]
