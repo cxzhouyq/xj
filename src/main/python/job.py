@@ -56,7 +56,7 @@ def post_xj():
                     log_info(f"请求url: {url}")
 #                     time.sleep(1)  # 间隔1秒
                     log_info(f"用户信息[{user_entry}]")
-                    response = requests.post(url, headers=headers, timeout=30, verify=False)
+                    response = requests.post(url, headers=headers, timeout=(5, 10), verify=False)
                     log_info(f"Response Body: {response.text}")
 
 #                     {"retcode":-9999,"errmsg":"\u60a8\u8fd8\u6ca1\u6709\u767b\u5f55","data":{"xxx_api_auth":"6362376533663933643735663137376664343762386434663531376666356538"}}
@@ -94,7 +94,7 @@ def post_vip():
                 'user-agent': 'Dio/4.1.8 Android'
             }
             try:
-                response = requests.post(domain, headers=headers, timeout=30, verify=False)
+                response = requests.post(domain, headers=headers, timeout=(5, 10), verify=False)
                 log_info(f"请求url: {domain}")
                 log_info(f"Response Body: {response.text}")
                 try:
